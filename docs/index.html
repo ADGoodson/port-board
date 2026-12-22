@@ -35,4 +35,15 @@
     var data = JSON.parse(xhr.responseText);
     document.getElementById("meta").innerHTML =
       "Port: " + data.port + " &middot; Updated: " + data.updated_utc +
-      " &middot; Docked: " +
+      " &middot; Docked: " + data.ships.length;
+    var html = "";
+    for (var i = 0; i < data.ships.length; i++) {
+      var s = data.ships[i];
+      html += "<tr><td>" + s.name + "</td><td>" + s.type + "</td><td>" + s.last_seen_utc + "</td></tr>";
+    }
+    document.getElementById("rows").innerHTML = html;
+  };
+  xhr.send();
+</script>
+</body>
+</html>
