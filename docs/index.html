@@ -3,47 +3,103 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PortMiami Board (Sample)</title>
+<title>PortMiami Board</title>
 <style>
   body { font-family: -apple-system, Helvetica, Arial, sans-serif; margin: 12px; color: #222; }
   h1 { font-size: 20px; margin: 0 0 4px 0; }
-  .note { background: #fff3cd; padding: 6px; font-size: 13px; margin-bottom: 10px; }
+  h2 { font-size: 16px; margin: 18px 0 6px 0; }
+  .note { background: #eef3f8; padding: 6px; font-size: 13px; margin-bottom: 10px; }
   .meta { font-size: 13px; color: #555; margin-bottom: 10px; }
   table { border-collapse: collapse; width: 100%; font-size: 14px; }
   th, td { border-bottom: 1px solid #ddd; padding: 6px 4px; text-align: left; }
+  .tide-next { font-size: 16px; font-weight: bold; margin-bottom: 6px; }
+  .tide-list { font-size: 14px; }
 </style>
 </head>
 <body>
 <h1>PortMiami: Docked Ships</h1>
-<div class="note">SAMPLE DATA. Not live.</div>
-<div class="meta" id="meta">Loading...</div>
+<div class="note">Ship list copied by hand from the PortMiami Daily Dock Report. Tides from NOAA station 8723214 (Virginia Key).</div>
+<div class="meta" id="meta">Loading ships...</div>
 <table>
-  <thead><tr><th>Ship</th><th>Type</th><th>Last seen (UTC)</th></tr></thead>
+  <thead><tr><th>Ship</th><th>Flag and length</th><th>In and out (local time)</th></tr></thead>
   <tbody id="rows"></tbody>
 </table>
 
+<h2>Tides (Virginia Key, Eastern time)</h2>
+<div id="tides">Loading tides...</div>
+
 <script>
-  var xhr = new XMLHttpRequest();
-  // Timestamp in the URL stops Safari from showing an old copy.
-  xhr.open("GET", "data/miami.json?t=" + new Date().getTime(), true);
-  xhr.onreadystatechange = function () {
-    if (xhr.readyState !== 4) return;
-    if (xhr.status !== 200) {
-      document.getElementById("meta").innerHTML = "Could not load data (status " + xhr.status + ").";
+  function getJSON(url, callback) {
+    var xhr = new XMLHttpRequest();
+    // Timestamp in the URL stops Safari from showing an old copy.
+    xhr.open("GET", url + "?t=" + new Date().getTime(), true);
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) return;
+      if (xhr.status === 200) {
+        callback(null, JSON.parse(xhr.responseText));
+      } else {
+        callback("status " + xhr.status, null);
+      }
+    };
+    xhr.send();
+  }
+
+  function fmt(iso) {
+    var d = new Date(iso);
+    return d.toLocaleString("en-US", {
+      timeZone: "America/New_York",
+      weekday: "short", month: "short", day: "numeric",
+      hour: "numeric", minute: "2-digit"
+    });
+  }
+
+  // Ships
+  getJSON("data/miami.json", function (err, data) {
+    if (err) {
+      document.getElementById("meta").innerHTML = "Could not load ship data (" + err + ").";
       return;
     }
-    var data = JSON.parse(xhr.responseText);
     document.getElementById("meta").innerHTML =
       "Port: " + data.port + " &middot; Updated: " + data.updated_utc +
-      " &middot; Docked: " + data.ships.length;
+      " &middot; In port: " + data.ships.length;
     var html = "";
     for (var i = 0; i < data.ships.length; i++) {
       var s = data.ships[i];
       html += "<tr><td>" + s.name + "</td><td>" + s.type + "</td><td>" + s.last_seen_utc + "</td></tr>";
     }
     document.getElementById("rows").innerHTML = html;
-  };
-  xhr.send();
+  });
+
+  // Tides
+  getJSON("data/tides-miami.json", function (err, t) {
+    var box = document.getElementById("tides");
+    if (err) {
+      box.innerHTML = "Could not load tide data (" + err + ").";
+      return;
+    }
+    var now = new Date();
+    var upcoming = [];
+    for (var i = 0; i < t.predictions.length; i++) {
+      if (new Date(t.predictions[i].time_utc) > now) {
+        upcoming.push(t.predictions[i]);
+      }
+    }
+    if (upcoming.length === 0) {
+      box.innerHTML = "No upcoming tide predictions in the file. Add newer predictions.";
+      return;
+    }
+    var next = upcoming[0];
+    var html = "<div class=\"tide-next\">Next " + next.type.toLowerCase() + " tide: " +
+      fmt(next.time_utc) + " (" + next.height_ft.toFixed(2) + " ft)</div>";
+    html += "<div class=\"tide-list\">";
+    for (var j = 0; j < upcoming.length && j < 4; j++) {
+      var p = upcoming[j];
+      html += p.type + ": " + fmt(p.time_utc) + " (" + p.height_ft.toFixed(2) + " ft)<br>";
+    }
+    html += "</div>";
+    html += "<div class=\"meta\">Heights are above the chart datum (MLLW).</div>";
+    box.innerHTML = html;
+  });
 </script>
 </body>
 </html>
