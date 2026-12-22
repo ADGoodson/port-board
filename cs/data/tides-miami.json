@@ -1,0 +1,19 @@
+{
+  "port": "PortMiami",
+  "station": "8723214 Virginia Key, FL",
+  "source": "NOAA CO-OPS tide predictions, high/low, datum MLLW",
+  "updated_utc": "2026-12-22T20:04:00Z",
+  "predictions": [
+    { "time_utc": "2026-12-22T05:34:00Z", "height_ft": -0.268, "type": "Low" },
+    { "time_utc": "2026-12-22T12:11:00Z", "height_ft": 2.344, "type": "High" },
+    { "time_utc": "2026-12-22T18:06:00Z", "height_ft": 0.193, "type": "Low" },
+    { "time_utc": "2026-12-23T00:14:00Z", "height_ft": 2.231, "type": "High" },
+    { "time_utc": "2026-12-23T06:30:00Z", "height_ft": -0.368, "type": "Low" },
+    { "time_utc": "2026-12-23T13:04:00Z", "height_ft": 2.421, "type": "High" },
+    { "time_utc": "2026-12-23T19:02:00Z", "height_ft": 0.102, "type": "Low" },
+    { "time_utc": "2026-12-24T01:09:00Z", "height_ft": 2.304, "type": "High" },
+    { "time_utc": "2026-12-24T07:26:00Z", "height_ft": -0.431, "type": "Low" },
+    { "time_utc": "2026-12-24T13:56:00Z", "height_ft": 2.464, "type": "High" },
+    { "time_utc": "2026-12-24T19:57:00Z", "height_ft": 0.018, "type": "Low" }
+  ]
+}
