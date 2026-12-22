@@ -1,49 +1,8 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PortMiami Board (Sample)</title>
-<style>
-  body { font-family: -apple-system, Helvetica, Arial, sans-serif; margin: 12px; color: #222; }
-  h1 { font-size: 20px; margin: 0 0 4px 0; }
-  .note { background: #fff3cd; padding: 6px; font-size: 13px; margin-bottom: 10px; }
-  .meta { font-size: 13px; color: #555; margin-bottom: 10px; }
-  table { border-collapse: collapse; width: 100%; font-size: 14px; }
-  th, td { border-bottom: 1px solid #ddd; padding: 6px 4px; text-align: left; }
-</style>
-</head>
-<body>
-<h1>PortMiami: Docked Ships</h1>
-<div class="note">SAMPLE DATA. Not live.</div>
-<div class="meta" id="meta">Loading...</div>
-<table>
-  <thead><tr><th>Ship</th><th>Type</th><th>Last seen (UTC)</th></tr></thead>
-  <tbody id="rows"></tbody>
-</table>
-
-<script>
-  var xhr = new XMLHttpRequest();
-  // Timestamp in the URL stops Safari from showing an old copy.
-  xhr.open("GET", "data/miami.json?t=" + new Date().getTime(), true);
-  xhr.onreadystatechange = function () {
-    if (xhr.readyState !== 4) return;
-    if (xhr.status !== 200) {
-      document.getElementById("meta").innerHTML = "Could not load data (status " + xhr.status + ").";
-      return;
-    }
-    var data = JSON.parse(xhr.responseText);
-    document.getElementById("meta").innerHTML =
-      "Port: " + data.port + " &middot; Updated: " + data.updated_utc +
-      " &middot; Docked: " + data.ships.length;
-    var html = "";
-    for (var i = 0; i < data.ships.length; i++) {
-      var s = data.ships[i];
-      html += "<tr><td>" + s.name + "</td><td>" + s.type + "</td><td>" + s.last_seen_utc + "</td></tr>";
-    }
-    document.getElementById("rows").innerHTML = html;
-  };
-  xhr.send();
-</script>
-</body>
-</html>
+{
+  "port": "PortMiami",
+  "updated_utc": "2026-12-22T16:00:00Z",
+  "ships": [
+    { "name": "SAMPLE SHIP ONE", "type": "Container", "mmsi": "000000001", "last_seen_utc": "2026-12-22T15:55:00Z" },
+    { "name": "SAMPLE SHIP TWO", "type": "Tanker", "mmsi": "000000002", "last_seen_utc": "2026-12-22T15:40:00Z" }
+  ]
+}
