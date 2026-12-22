@@ -3,168 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PortMiami Board</title>
+<title>PortMiami Logistics Board</title>
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, Helvetica, Arial, sans-serif; background: #f0f3f7; color: #1d2b3a; font-size: 15px; }
-  .top { background: linear-gradient(135deg, #0b2e4f 0%, #1a5276 100%); color: #fff; padding: 20px 16px 18px; }
-  .top h1 { margin: 0; font-size: 24px; font-weight: 600; }
-  .top .sub { margin-top: 4px; font-size: 13px; color: #c9dbe9; }
+  body { margin: 0; font-family: -apple-system, Helvetica, Arial, sans-serif; background: #f3f4f7; color: #14203a; font-size: 15px; }
+  .top { background: linear-gradient(135deg, #081e3f 0%, #163a6b 100%); color: #fff; padding: 20px 16px 18px; border-bottom: 5px solid #b6862c; }
+  .top .kicker { font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; color: #e7c77a; font-weight: 600; }
+  .top h1 { margin: 4px 0 0 0; font-size: 24px; font-weight: 600; }
+  .top .sub { margin-top: 4px; font-size: 13px; color: #c9d6e8; }
   .wrap { max-width: 1000px; margin: 0 auto; padding: 14px; }
   .tiles { display: flex; flex-wrap: wrap; margin: 0 -6px; }
-  .tile { flex: 1 1 200px; margin: 6px; background: #fff; border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); min-width: 0; }
-  .tile .k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; color: #6b7a89; }
-  .tile .v { font-size: 22px; font-weight: 600; color: #0b2e4f; margin-top: 4px; }
-  .tile .s { font-size: 12px; color: #6b7a89; margin-top: 4px; }
-  .grid { display: flex; flex-wrap: wrap; margin: 0 -6px; }
-  .col { flex: 1 1 420px; margin: 6px; min-width: 0; }
-  .card { background: #fff; border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 12px; }
-  .card h2 { margin: 0 0 10px 0; font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; color: #5b6b7c; font-weight: 600; }
-  .ship { border-left: 4px solid #1a5276; padding: 8px 10px; margin-bottom: 8px; background: #f8fafc; border-radius: 6px; }
-  .ship .n { font-weight: 600; color: #0b2e4f; }
-  .ship .d { font-size: 13px; color: #3d4d5c; margin-top: 2px; }
-  .ship .t { font-size: 12px; color: #6b7a89; margin-top: 2px; }
-  .alert { background: #fff4f2; border-left: 4px solid #c0392b; padding: 10px 12px; border-radius: 6px; margin-bottom: 10px; font-size: 14px; }
-  .fc { display: flex; flex-wrap: wrap; margin: 0 -4px; }
-  .fc .c { flex: 1 1 130px; margin: 4px; background: #f5f8fb; border-radius: 10px; padding: 10px; }
-  .fc .p { font-size: 12px; font-weight: 600; color: #0b2e4f; }
-  .fc .temp { font-size: 20px; font-weight: 600; margin: 4px 0; color: #1d2b3a; }
-  .fc .w { font-size: 12px; color: #3d4d5c; }
-  .fc .nt { font-size: 11px; color: #6b7a89; margin-top: 4px; }
-  .pill { display: inline-block; padding: 6px 12px; border-radius: 16px; font-weight: 600; font-size: 14px; }
-  .ok { background: #e3f4e6; color: #1e6b2f; }
-  .warn { background: #fde2e2; color: #9b2c1f; }
-  .neutral { background: #eef0f3; color: #4a5866; }
-  .note { font-size: 12px; color: #6b7a89; margin-top: 8px; line-height: 1.4; }
-  .tide-row { display: flex; justify-content: space-between; padding: 6px 2px; border-bottom: 1px solid #edf1f5; font-size: 14px; }
-  .hi { color: #1a5276; font-weight: 600; }
-  .lo { color: #7d6b1a; font-weight: 600; }
-  .footer { text-align: center; font-size: 11px; color: #8795a3; padding: 10px 0 20px; }
-</style>
-</head>
-<body>
-
-<div class="top">
-  <h1>PortMiami</h1>
-  <div class="sub" id="updated">Loading...</div>
-</div>
-
-<div class="wrap">
-
-  <div class="tiles">
-    <div class="tile">
-      <div class="k">Port condition</div>
-      <div class="v" id="tile-port">...</div>
-      <div class="s">Coast Guard, entered by hand</div>
-    </div>
-    <div class="tile">
-      <div class="k">Ships in port</div>
-      <div class="v" id="tile-ships">...</div>
-      <div class="s">From the Daily Dock Report</div>
-    </div>
-    <div class="tile">
-      <div class="k">Next tide</div>
-      <div class="v" id="tile-tide">...</div>
-      <div class="s" id="tile-tide-s"></div>
-    </div>
-    <div class="tile">
-      <div class="k">Active alerts</div>
-      <div class="v" id="tile-alerts">...</div>
-      <div class="s" id="tile-alerts-s"></div>
-    </div>
-  </div>
-
-  <div class="grid">
-    <div class="col">
-      <div class="card">
-        <h2>Ships in port</h2>
-        <div id="ships">Loading ships...</div>
-        <div class="note">Copied by hand from the PortMiami Daily Dock Report.</div>
-      </div>
-      <div class="card">
-        <h2>Weather and alerts</h2>
-        <div id="alerts"></div>
-        <div class="fc" id="forecast">Loading weather...</div>
-        <div class="note" id="weather-src"></div>
-      </div>
-    </div>
-    <div class="col">
-      <div class="card">
-        <h2>Tide curve, next 48 hours</h2>
-        <div id="curve">Loading tides...</div>
-      </div>
-      <div class="card">
-        <h2>Upcoming highs and lows</h2>
-        <div id="tidelist"></div>
-        <div class="note">Heights are above the chart datum (MLLW). Times are Eastern.</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="footer">Tides: NOAA station 8723214. Weather: National Weather Service. This board helps you watch conditions. It is not an official port order.</div>
-</div>
-
-<script>
-  var NOW = new Date();
-
-  function el(id) { return document.getElementById(id); }
-
-  function getJSON(url, callback) {
-    var xhr = new XMLHttpRequest();
-    // Timestamp in the URL stops Safari from showing an old copy.
-    xhr.open("GET", url + "?t=" + new Date().getTime(), true);
-    xhr.onreadystatechange = function () {
-      if (xhr.readyState !== 4) return;
-      if (xhr.status === 200) {
-        callback(null, JSON.parse(xhr.responseText));
-      } else {
-        callback("status " + xhr.status, null);
-      }
-    };
-    xhr.send();
-  }
-
-  function fmt(iso) {
-    return new Date(iso).toLocaleString("en-US", {
-      timeZone: "America/New_York",
-      weekday: "short", month: "short", day: "numeric",
-      hour: "numeric", minute: "2-digit"
-    });
-  }
-
-  function hm(iso) {
-    return new Date(iso).toLocaleString("en-US", {
-      timeZone: "America/New_York",
-      hour: "numeric", minute: "2-digit"
-    });
-  }
-
-  // Ships
-  getJSON("data/miami.json", function (err, d) {
-    if (err) {
-      el("ships").innerHTML = "Could not load ship data (" + err + ").";
-      el("tile-ships").innerHTML = "?";
-      return;
-    }
-    el("tile-ships").innerHTML = String(d.ships.length);
-    el("updated").innerHTML = "Ship list updated " + d.updated_utc;
-    var html = "";
-    for (var i = 0; i < d.ships.length; i++) {
-      var s = d.ships[i];
-      html += "<div class=\"ship\"><div class=\"n\">" + s.name + "</div>" +
-        "<div class=\"d\">" + s.type + "</div>" +
-        "<div class=\"t\">" + s.last_seen_utc + "</div></div>";
-    }
-    el("ships").innerHTML = html;
-  });
-
-  // Port condition, alerts, forecast
-  getJSON("data/weather-miami.json", function (err, w) {
-    if (err) {
-      el("tile-port").innerHTML = "?";
-      el("alerts").innerHTML = "Could not load weather data (" + err + ").";
-      return;
-    }
-
-    var pc = w.port_condition || { status: "Not yet checked" };
-    var cls = pc.status
+  .tile { flex: 1 1 200px; margin: 6px; background: #fff; border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(8,30,63,0.08); border-top: 4px solid #b6862c; min-width: 0; }
+  .tile .k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; color: #5a6a82; }
+  .tile .v { font-size: 22px; font-weight: 600; color: #081e3f; margin-top: 4px; }
+  .tile .s { font-size: 12px; color: #5a6a82; margin-top: 4px; }
+  .grid { display: flex; flex-wrap:
