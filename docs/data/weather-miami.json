@@ -1,0 +1,15 @@
+{
+  "port": "PortMiami",
+  "source": "National Weather Service forecast, Virginia Key marine point, copied by hand",
+  "updated_utc": "2026-12-22T21:02:00Z",
+  "observed": null,
+  "alerts": [
+    { "event": "Small Craft Advisory", "effective_local": "Dec 22, 7:00 PM ET", "expires_local": "Dec 23, 1:00 PM ET" }
+  ],
+  "forecast": [
+    { "period": "Late Afternoon", "wind": "ESE 14 kt", "high_f": 79, "low_f": null, "notes": "Chance of showers and thunderstorms" },
+    { "period": "Tonight", "wind": "SE 15 to 19 kt", "high_f": null, "low_f": 77, "notes": "Chance of showers and thunderstorms, mainly before 9 PM" },
+    { "period": "Wednesday", "wind": "SSE 14 to 18 kt", "high_f": 82, "low_f": null, "notes": "Slight chance of showers and thunderstorms in the afternoon" },
+    { "period": "Wednesday Night", "wind": "SSE 13 to 17 kt", "high_f": null, "low_f": 79, "notes": "Mostly clear" }
+  ]
+}
