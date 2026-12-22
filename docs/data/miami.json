@@ -1,8 +1,13 @@
 {
   "port": "PortMiami",
-  "updated_utc": "2026-12-22T16:00:00Z",
+  "source": "Daily Dock Report, 12/22/2026 3:04 PM (copied by hand)",
+  "updated_utc": "2026-12-22T20:04:00Z",
   "ships": [
-    { "name": "SAMPLE SHIP ONE", "type": "Container", "mmsi": "000000001", "last_seen_utc": "2026-12-22T15:55:00Z" },
-    { "name": "SAMPLE SHIP TWO", "type": "Tanker", "mmsi": "000000002", "last_seen_utc": "2026-12-22T15:40:00Z" }
+    { "name": "SEABOARD RANGER", "type": "Liberia flag, 482 ft", "call_sign": "A8RF7", "berth": "177-E", "last_seen_utc": "In 12/21 10:40, out 12/22 06:30 (local time)" },
+    { "name": "BELITA", "type": "Liberia flag, 1,096 ft", "call_sign": "A8LP6", "berth": "109.75-W", "last_seen_utc": "In 12/21 11:20, out 12/22 16:00 (local time)" },
+    { "name": "SILVER RAY", "type": "Bahamas flag, 800 ft", "call_sign": "C6HL7", "berth": "195-E", "last_seen_utc": "In 12/22 05:50, out 12/22 18:00 (local time)" },
+    { "name": "NORWEGIAN JOY", "type": "Bahamas flag, 1,094 ft", "call_sign": "C6CX3", "berth": "49.5-E", "last_seen_utc": "In 12/22 05:55, out 12/22 16:15 (local time)" },
+    { "name": "OCEANIA MARINA", "type": "Marshall Islands flag, 785 ft", "call_sign": "V7SK2", "berth": "48-W", "last_seen_utc": "In 12/22 06:35, out 12/22 17:00 (local time)" },
+    { "name": "USNS COMFORT", "type": "United States flag, 894 ft", "call_sign": "TAH20", "berth": "28-E", "last_seen_utc": "In 12/22 10:10, out 12/25 14:00 (local time)" }
   ]
 }
