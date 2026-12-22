@@ -78,3 +78,174 @@
     border-bottom: 1px solid #edf1f5;
     font-size: 14px;
   }
+  .tag-high { color: #1a5276; font-weight: 600; }
+  .tag-low { color: #7d6b1a; font-weight: 600; }
+  .alert {
+    background: #fff4f2;
+    border-left: 4px solid #c0392b;
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+  .forecast-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 2px;
+    border-bottom: 1px solid #edf1f5;
+    font-size: 14px;
+  }
+  .forecast-row .period { font-weight: 600; color: #0b2e4f; min-width: 110px; }
+  .forecast-row .detail { color: #3d4d5c; flex: 1; text-align: right; }
+  .footer { font-size: 11px; color: #8795a3; text-align: center; padding: 8px 0 16px 0; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>PortMiami</h1>
+  <div class="sub">Docked ships, tides, weather, and port status</div>
+</div>
+
+<div class="container">
+
+  <div class="card">
+    <h2>Port condition</h2>
+    <div id="portstatus"><span class="pill pill-neutral">Loading...</span></div>
+    <div class="status-note">Official status from the U.S. Coast Guard, entered by hand. Not an official port order.</div>
+  </div>
+
+  <div class="card">
+    <h2>Ships in port</h2>
+    <div class="meta" id="meta">Loading ships...</div>
+    <div style="overflow-x: auto;">
+      <table>
+        <thead><tr><th>Ship</th><th>Flag and length</th><th>In and out (local)</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="status-note">Copied by hand from the PortMiami Daily Dock Report.</div>
+  </div>
+
+  <div class="card">
+    <h2>Tides, Virginia Key</h2>
+    <div id="tides">Loading tides...</div>
+  </div>
+
+  <div class="card">
+    <h2>Weather and alerts</h2>
+    <div id="weather">Loading weather...</div>
+  </div>
+
+  <div class="footer">Tides: NOAA station 8723214. Weather: National Weather Service.</div>
+</div>
+
+<script>
+  function getJSON(url, callback) {
+    var xhr = new XMLHttpRequest();
+    // Timestamp in the URL stops Safari from showing an old copy.
+    xhr.open("GET", url + "?t=" + new Date().getTime(), true);
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) return;
+      if (xhr.status === 200) {
+        callback(null, JSON.parse(xhr.responseText));
+      } else {
+        callback("status " + xhr.status, null);
+      }
+    };
+    xhr.send();
+  }
+
+  function fmt(iso) {
+    var d = new Date(iso);
+    return d.toLocaleString("en-US", {
+      timeZone: "America/New_York",
+      weekday: "short", month: "short", day: "numeric",
+      hour: "numeric", minute: "2-digit"
+    });
+  }
+
+  // Port condition and weather
+  getJSON("data/weather-miami.json", function (err, w) {
+    var pbox = document.getElementById("portstatus");
+    var wbox = document.getElementById("weather");
+    if (err) {
+      pbox.innerHTML = "<span class=\"pill pill-neutral\">Could not load (" + err + ")</span>";
+      wbox.innerHTML = "Could not load weather data (" + err + ").";
+      return;
+    }
+
+    var pc = w.port_condition || { status: "Not yet checked", checked_utc: null };
+    var ok = pc.status === "None set";
+    var pillClass = ok ? "pill-ok" : (pc.status === "Not yet checked" ? "pill-neutral" : "pill-warn");
+    var checked = pc.checked_utc ? "<div class=\"status-note\">Checked " + fmt(pc.checked_utc) + "</div>" : "";
+    pbox.innerHTML = "<span class=\"pill " + pillClass + "\">" + pc.status + "</span>" + checked;
+
+    var html = "";
+    if (w.alerts && w.alerts.length > 0) {
+      for (var a = 0; a < w.alerts.length; a++) {
+        html += "<div class=\"alert\"><b>" + w.alerts[a].event + "</b><br>" +
+          w.alerts[a].effective_local + " to " + w.alerts[a].expires_local + "</div>";
+      }
+    } else {
+      html += "<div class=\"note\" style=\"margin-bottom:8px\">No active alerts.</div>";
+    }
+    for (var f = 0; f < w.forecast.length; f++) {
+      var p = w.forecast[f];
+      var temp = p.high_f !== null ? "High " + p.high_f + "&deg;F" : "Low " + p.low_f + "&deg;F";
+      html += "<div class=\"forecast-row\"><span class=\"period\">" + p.period + "</span>" +
+        "<span class=\"detail\">" + p.wind + " &middot; " + temp + "<br><span class=\"note\">" + p.notes + "</span></span></div>";
+    }
+    html += "<div class=\"status-note\">Source: " + w.source + ". Updated " + w.updated_utc + ".</div>";
+    wbox.innerHTML = html;
+  });
+
+  // Ships
+  getJSON("data/miami.json", function (err, data) {
+    if (err) {
+      document.getElementById("meta").innerHTML = "Could not load ship data (" + err + ").";
+      return;
+    }
+    document.getElementById("meta").innerHTML =
+      "Updated " + data.updated_utc + " &middot; " + data.ships.length + " ships";
+    var html = "";
+    for (var i = 0; i < data.ships.length; i++) {
+      var s = data.ships[i];
+      html += "<tr><td class=\"name\">" + s.name + "</td><td>" + s.type + "</td><td>" + s.last_seen_utc + "</td></tr>";
+    }
+    document.getElementById("rows").innerHTML = html;
+  });
+
+  // Tides
+  getJSON("data/tides-miami.json", function (err, t) {
+    var box = document.getElementById("tides");
+    if (err) {
+      box.innerHTML = "Could not load tide data (" + err + ").";
+      return;
+    }
+    var now = new Date();
+    var upcoming = [];
+    for (var i = 0; i < t.predictions.length; i++) {
+      if (new Date(t.predictions[i].time_utc) > now) {
+        upcoming.push(t.predictions[i]);
+      }
+    }
+    if (upcoming.length === 0) {
+      box.innerHTML = "No upcoming tide predictions in the file. Add newer predictions.";
+      return;
+    }
+    var next = upcoming[0];
+    var html = "<div class=\"tide-next\"><div class=\"label\">Next " + next.type.toLowerCase() + " tide</div>" +
+      "<div class=\"value\">" + fmt(next.time_utc) + " &middot; " + next.height_ft.toFixed(2) + " ft</div></div>";
+    for (var j = 0; j < upcoming.length && j < 5; j++) {
+      var p = upcoming[j];
+      var cls = p.type === "High" ? "tag-high" : "tag-low";
+      html += "<div class=\"tide-row\"><span class=\"" + cls + "\">" + p.type + "</span>" +
+        "<span>" + fmt(p.time_utc) + "</span><span>" + p.height_ft.toFixed(2) + " ft</span></div>";
+    }
+    html += "<div class=\"status-note\">Heights are above the chart datum (MLLW).</div>";
+    box.innerHTML = html;
+  });
+</script>
+</body>
+</html>
