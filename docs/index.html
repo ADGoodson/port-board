@@ -14,11 +14,13 @@
   th, td { border-bottom: 1px solid #ddd; padding: 6px 4px; text-align: left; }
   .tide-next { font-size: 16px; font-weight: bold; margin-bottom: 6px; }
   .tide-list { font-size: 14px; }
+  .alert { background: #fde2e2; border-left: 4px solid #c0392b; padding: 6px 8px; font-size: 14px; margin-bottom: 6px; }
+  .weather-line { font-size: 14px; margin-bottom: 4px; }
 </style>
 </head>
 <body>
 <h1>PortMiami: Docked Ships</h1>
-<div class="note">Ship list copied by hand from the PortMiami Daily Dock Report. Tides from NOAA station 8723214 (Virginia Key).</div>
+<div class="note">Ship list copied by hand from the PortMiami Daily Dock Report. Tides from NOAA station 8723214 (Virginia Key). Weather from the National Weather Service.</div>
 <div class="meta" id="meta">Loading ships...</div>
 <table>
   <thead><tr><th>Ship</th><th>Flag and length</th><th>In and out (local time)</th></tr></thead>
@@ -27,6 +29,9 @@
 
 <h2>Tides (Virginia Key, Eastern time)</h2>
 <div id="tides">Loading tides...</div>
+
+<h2>Weather and alerts</h2>
+<div id="weather">Loading weather...</div>
 
 <script>
   function getJSON(url, callback) {
@@ -98,6 +103,31 @@
     }
     html += "</div>";
     html += "<div class=\"meta\">Heights are above the chart datum (MLLW).</div>";
+    box.innerHTML = html;
+  });
+
+  // Weather
+  getJSON("data/weather-miami.json", function (err, w) {
+    var box = document.getElementById("weather");
+    if (err) {
+      box.innerHTML = "Could not load weather data (" + err + ").";
+      return;
+    }
+    var html = "";
+    if (w.alerts && w.alerts.length > 0) {
+      for (var a = 0; a < w.alerts.length; a++) {
+        html += "<div class=\"alert\">" + w.alerts[a].event + ": " +
+          w.alerts[a].effective_local + " to " + w.alerts[a].expires_local + "</div>";
+      }
+    } else {
+      html += "<div class=\"weather-line\">No active alerts.</div>";
+    }
+    for (var f = 0; f < w.forecast.length; f++) {
+      var p = w.forecast[f];
+      var temp = p.high_f !== null ? "High " + p.high_f + "&deg;F" : "Low " + p.low_f + "&deg;F";
+      html += "<div class=\"weather-line\"><b>" + p.period + ":</b> wind " + p.wind + ", " + temp + ". " + p.notes + ".</div>";
+    }
+    html += "<div class=\"meta\">Source: " + w.source + ". Updated: " + w.updated_utc + ".</div>";
     box.innerHTML = html;
   });
 </script>
