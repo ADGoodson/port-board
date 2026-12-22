@@ -6,141 +6,109 @@
 <title>PortMiami Board</title>
 <style>
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, Helvetica, Arial, sans-serif;
-    background: #eef2f6;
-    color: #1d2b3a;
-    font-size: 15px;
-  }
-  .header {
-    background: linear-gradient(135deg, #0b2e4f 0%, #1a5276 100%);
-    color: #ffffff;
-    padding: 18px 16px 16px 16px;
-  }
-  .header h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: 0.2px; }
-  .header .sub { margin-top: 4px; font-size: 13px; color: #c9dbe9; }
-  .container { padding: 12px; max-width: 900px; margin: 0 auto; }
-  .card {
-    background: #ffffff;
-    border-radius: 10px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.04);
-    padding: 14px 16px;
-    margin-bottom: 12px;
-  }
-  .card h2 {
-    margin: 0 0 10px 0;
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    color: #5b6b7c;
-    font-weight: 600;
-  }
-  .pill {
-    display: inline-block;
-    padding: 8px 14px;
-    border-radius: 20px;
-    font-weight: 600;
-    font-size: 15px;
-  }
-  .pill-ok { background: #e3f4e6; color: #1e6b2f; }
-  .pill-warn { background: #fde2e2; color: #9b2c1f; }
-  .pill-neutral { background: #eef0f3; color: #4a5866; }
-  .status-note { font-size: 12px; color: #6b7a89; margin-top: 8px; }
-  .note { font-size: 12px; color: #5b6b7c; line-height: 1.4; }
-  .meta { font-size: 12px; color: #6b7a89; margin: 0 0 4px 0; }
-  table { border-collapse: collapse; width: 100%; font-size: 14px; }
-  th {
-    text-align: left;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
-    color: #6b7a89;
-    padding: 8px 6px;
-    border-bottom: 2px solid #e1e7ee;
-  }
-  td { padding: 9px 6px; border-bottom: 1px solid #edf1f5; vertical-align: top; }
-  tr:nth-child(even) td { background: #f8fafc; }
-  .name { font-weight: 600; color: #0b2e4f; }
-  .tide-next {
-    background: #e8f1fa;
-    border-left: 4px solid #1a5276;
-    padding: 10px 12px;
-    border-radius: 6px;
-    margin-bottom: 10px;
-  }
-  .tide-next .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: #1a5276; }
-  .tide-next .value { font-size: 17px; font-weight: 600; color: #0b2e4f; margin-top: 2px; }
-  .tide-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 6px 2px;
-    border-bottom: 1px solid #edf1f5;
-    font-size: 14px;
-  }
-  .tag-high { color: #1a5276; font-weight: 600; }
-  .tag-low { color: #7d6b1a; font-weight: 600; }
-  .alert {
-    background: #fff4f2;
-    border-left: 4px solid #c0392b;
-    padding: 10px 12px;
-    border-radius: 6px;
-    margin-bottom: 10px;
-    font-size: 14px;
-  }
-  .forecast-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 8px 2px;
-    border-bottom: 1px solid #edf1f5;
-    font-size: 14px;
-  }
-  .forecast-row .period { font-weight: 600; color: #0b2e4f; min-width: 110px; }
-  .forecast-row .detail { color: #3d4d5c; flex: 1; text-align: right; }
-  .footer { font-size: 11px; color: #8795a3; text-align: center; padding: 8px 0 16px 0; }
+  body { margin: 0; font-family: -apple-system, Helvetica, Arial, sans-serif; background: #f0f3f7; color: #1d2b3a; font-size: 15px; }
+  .top { background: linear-gradient(135deg, #0b2e4f 0%, #1a5276 100%); color: #fff; padding: 20px 16px 18px; }
+  .top h1 { margin: 0; font-size: 24px; font-weight: 600; }
+  .top .sub { margin-top: 4px; font-size: 13px; color: #c9dbe9; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 14px; }
+  .tiles { display: flex; flex-wrap: wrap; margin: 0 -6px; }
+  .tile { flex: 1 1 200px; margin: 6px; background: #fff; border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); min-width: 0; }
+  .tile .k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; color: #6b7a89; }
+  .tile .v { font-size: 22px; font-weight: 600; color: #0b2e4f; margin-top: 4px; }
+  .tile .s { font-size: 12px; color: #6b7a89; margin-top: 4px; }
+  .grid { display: flex; flex-wrap: wrap; margin: 0 -6px; }
+  .col { flex: 1 1 420px; margin: 6px; min-width: 0; }
+  .card { background: #fff; border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 12px; }
+  .card h2 { margin: 0 0 10px 0; font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; color: #5b6b7c; font-weight: 600; }
+  .ship { border-left: 4px solid #1a5276; padding: 8px 10px; margin-bottom: 8px; background: #f8fafc; border-radius: 6px; }
+  .ship .n { font-weight: 600; color: #0b2e4f; }
+  .ship .d { font-size: 13px; color: #3d4d5c; margin-top: 2px; }
+  .ship .t { font-size: 12px; color: #6b7a89; margin-top: 2px; }
+  .alert { background: #fff4f2; border-left: 4px solid #c0392b; padding: 10px 12px; border-radius: 6px; margin-bottom: 10px; font-size: 14px; }
+  .fc { display: flex; flex-wrap: wrap; margin: 0 -4px; }
+  .fc .c { flex: 1 1 130px; margin: 4px; background: #f5f8fb; border-radius: 10px; padding: 10px; }
+  .fc .p { font-size: 12px; font-weight: 600; color: #0b2e4f; }
+  .fc .temp { font-size: 20px; font-weight: 600; margin: 4px 0; color: #1d2b3a; }
+  .fc .w { font-size: 12px; color: #3d4d5c; }
+  .fc .nt { font-size: 11px; color: #6b7a89; margin-top: 4px; }
+  .pill { display: inline-block; padding: 6px 12px; border-radius: 16px; font-weight: 600; font-size: 14px; }
+  .ok { background: #e3f4e6; color: #1e6b2f; }
+  .warn { background: #fde2e2; color: #9b2c1f; }
+  .neutral { background: #eef0f3; color: #4a5866; }
+  .note { font-size: 12px; color: #6b7a89; margin-top: 8px; line-height: 1.4; }
+  .tide-row { display: flex; justify-content: space-between; padding: 6px 2px; border-bottom: 1px solid #edf1f5; font-size: 14px; }
+  .hi { color: #1a5276; font-weight: 600; }
+  .lo { color: #7d6b1a; font-weight: 600; }
+  .footer { text-align: center; font-size: 11px; color: #8795a3; padding: 10px 0 20px; }
 </style>
 </head>
 <body>
 
-<div class="header">
+<div class="top">
   <h1>PortMiami</h1>
-  <div class="sub">Docked ships, tides, weather, and port status</div>
+  <div class="sub" id="updated">Loading...</div>
 </div>
 
-<div class="container">
+<div class="wrap">
 
-  <div class="card">
-    <h2>Port condition</h2>
-    <div id="portstatus"><span class="pill pill-neutral">Loading...</span></div>
-    <div class="status-note">Official status from the U.S. Coast Guard, entered by hand. Not an official port order.</div>
-  </div>
-
-  <div class="card">
-    <h2>Ships in port</h2>
-    <div class="meta" id="meta">Loading ships...</div>
-    <div style="overflow-x: auto;">
-      <table>
-        <thead><tr><th>Ship</th><th>Flag and length</th><th>In and out (local)</th></tr></thead>
-        <tbody id="rows"></tbody>
-      </table>
+  <div class="tiles">
+    <div class="tile">
+      <div class="k">Port condition</div>
+      <div class="v" id="tile-port">...</div>
+      <div class="s">Coast Guard, entered by hand</div>
     </div>
-    <div class="status-note">Copied by hand from the PortMiami Daily Dock Report.</div>
+    <div class="tile">
+      <div class="k">Ships in port</div>
+      <div class="v" id="tile-ships">...</div>
+      <div class="s">From the Daily Dock Report</div>
+    </div>
+    <div class="tile">
+      <div class="k">Next tide</div>
+      <div class="v" id="tile-tide">...</div>
+      <div class="s" id="tile-tide-s"></div>
+    </div>
+    <div class="tile">
+      <div class="k">Active alerts</div>
+      <div class="v" id="tile-alerts">...</div>
+      <div class="s" id="tile-alerts-s"></div>
+    </div>
   </div>
 
-  <div class="card">
-    <h2>Tides, Virginia Key</h2>
-    <div id="tides">Loading tides...</div>
+  <div class="grid">
+    <div class="col">
+      <div class="card">
+        <h2>Ships in port</h2>
+        <div id="ships">Loading ships...</div>
+        <div class="note">Copied by hand from the PortMiami Daily Dock Report.</div>
+      </div>
+      <div class="card">
+        <h2>Weather and alerts</h2>
+        <div id="alerts"></div>
+        <div class="fc" id="forecast">Loading weather...</div>
+        <div class="note" id="weather-src"></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <h2>Tide curve, next 48 hours</h2>
+        <div id="curve">Loading tides...</div>
+      </div>
+      <div class="card">
+        <h2>Upcoming highs and lows</h2>
+        <div id="tidelist"></div>
+        <div class="note">Heights are above the chart datum (MLLW). Times are Eastern.</div>
+      </div>
+    </div>
   </div>
 
-  <div class="card">
-    <h2>Weather and alerts</h2>
-    <div id="weather">Loading weather...</div>
-  </div>
-
-  <div class="footer">Tides: NOAA station 8723214. Weather: National Weather Service.</div>
+  <div class="footer">Tides: NOAA station 8723214. Weather: National Weather Service. This board helps you watch conditions. It is not an official port order.</div>
 </div>
 
 <script>
+  var NOW = new Date();
+
+  function el(id) { return document.getElementById(id); }
+
   function getJSON(url, callback) {
     var xhr = new XMLHttpRequest();
     // Timestamp in the URL stops Safari from showing an old copy.
@@ -157,95 +125,46 @@
   }
 
   function fmt(iso) {
-    var d = new Date(iso);
-    return d.toLocaleString("en-US", {
+    return new Date(iso).toLocaleString("en-US", {
       timeZone: "America/New_York",
       weekday: "short", month: "short", day: "numeric",
       hour: "numeric", minute: "2-digit"
     });
   }
 
-  // Port condition and weather
-  getJSON("data/weather-miami.json", function (err, w) {
-    var pbox = document.getElementById("portstatus");
-    var wbox = document.getElementById("weather");
-    if (err) {
-      pbox.innerHTML = "<span class=\"pill pill-neutral\">Could not load (" + err + ")</span>";
-      wbox.innerHTML = "Could not load weather data (" + err + ").";
-      return;
-    }
-
-    var pc = w.port_condition || { status: "Not yet checked", checked_utc: null };
-    var ok = pc.status === "None set";
-    var pillClass = ok ? "pill-ok" : (pc.status === "Not yet checked" ? "pill-neutral" : "pill-warn");
-    var checked = pc.checked_utc ? "<div class=\"status-note\">Checked " + fmt(pc.checked_utc) + "</div>" : "";
-    pbox.innerHTML = "<span class=\"pill " + pillClass + "\">" + pc.status + "</span>" + checked;
-
-    var html = "";
-    if (w.alerts && w.alerts.length > 0) {
-      for (var a = 0; a < w.alerts.length; a++) {
-        html += "<div class=\"alert\"><b>" + w.alerts[a].event + "</b><br>" +
-          w.alerts[a].effective_local + " to " + w.alerts[a].expires_local + "</div>";
-      }
-    } else {
-      html += "<div class=\"note\" style=\"margin-bottom:8px\">No active alerts.</div>";
-    }
-    for (var f = 0; f < w.forecast.length; f++) {
-      var p = w.forecast[f];
-      var temp = p.high_f !== null ? "High " + p.high_f + "&deg;F" : "Low " + p.low_f + "&deg;F";
-      html += "<div class=\"forecast-row\"><span class=\"period\">" + p.period + "</span>" +
-        "<span class=\"detail\">" + p.wind + " &middot; " + temp + "<br><span class=\"note\">" + p.notes + "</span></span></div>";
-    }
-    html += "<div class=\"status-note\">Source: " + w.source + ". Updated " + w.updated_utc + ".</div>";
-    wbox.innerHTML = html;
-  });
+  function hm(iso) {
+    return new Date(iso).toLocaleString("en-US", {
+      timeZone: "America/New_York",
+      hour: "numeric", minute: "2-digit"
+    });
+  }
 
   // Ships
-  getJSON("data/miami.json", function (err, data) {
+  getJSON("data/miami.json", function (err, d) {
     if (err) {
-      document.getElementById("meta").innerHTML = "Could not load ship data (" + err + ").";
+      el("ships").innerHTML = "Could not load ship data (" + err + ").";
+      el("tile-ships").innerHTML = "?";
       return;
     }
-    document.getElementById("meta").innerHTML =
-      "Updated " + data.updated_utc + " &middot; " + data.ships.length + " ships";
+    el("tile-ships").innerHTML = String(d.ships.length);
+    el("updated").innerHTML = "Ship list updated " + d.updated_utc;
     var html = "";
-    for (var i = 0; i < data.ships.length; i++) {
-      var s = data.ships[i];
-      html += "<tr><td class=\"name\">" + s.name + "</td><td>" + s.type + "</td><td>" + s.last_seen_utc + "</td></tr>";
+    for (var i = 0; i < d.ships.length; i++) {
+      var s = d.ships[i];
+      html += "<div class=\"ship\"><div class=\"n\">" + s.name + "</div>" +
+        "<div class=\"d\">" + s.type + "</div>" +
+        "<div class=\"t\">" + s.last_seen_utc + "</div></div>";
     }
-    document.getElementById("rows").innerHTML = html;
+    el("ships").innerHTML = html;
   });
 
-  // Tides
-  getJSON("data/tides-miami.json", function (err, t) {
-    var box = document.getElementById("tides");
+  // Port condition, alerts, forecast
+  getJSON("data/weather-miami.json", function (err, w) {
     if (err) {
-      box.innerHTML = "Could not load tide data (" + err + ").";
+      el("tile-port").innerHTML = "?";
+      el("alerts").innerHTML = "Could not load weather data (" + err + ").";
       return;
     }
-    var now = new Date();
-    var upcoming = [];
-    for (var i = 0; i < t.predictions.length; i++) {
-      if (new Date(t.predictions[i].time_utc) > now) {
-        upcoming.push(t.predictions[i]);
-      }
-    }
-    if (upcoming.length === 0) {
-      box.innerHTML = "No upcoming tide predictions in the file. Add newer predictions.";
-      return;
-    }
-    var next = upcoming[0];
-    var html = "<div class=\"tide-next\"><div class=\"label\">Next " + next.type.toLowerCase() + " tide</div>" +
-      "<div class=\"value\">" + fmt(next.time_utc) + " &middot; " + next.height_ft.toFixed(2) + " ft</div></div>";
-    for (var j = 0; j < upcoming.length && j < 5; j++) {
-      var p = upcoming[j];
-      var cls = p.type === "High" ? "tag-high" : "tag-low";
-      html += "<div class=\"tide-row\"><span class=\"" + cls + "\">" + p.type + "</span>" +
-        "<span>" + fmt(p.time_utc) + "</span><span>" + p.height_ft.toFixed(2) + " ft</span></div>";
-    }
-    html += "<div class=\"status-note\">Heights are above the chart datum (MLLW).</div>";
-    box.innerHTML = html;
-  });
-</script>
-</body>
-</html>
+
+    var pc = w.port_condition || { status: "Not yet checked" };
+    var cls = pc.status
