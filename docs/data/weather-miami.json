@@ -4,9 +4,9 @@
   "updated_utc": "2026-12-22T21:02:00Z",
   "observed": null,
   "port_condition": {
-    "status": "Not yet checked",
-    "checked_utc": null,
-    "source": "Coast Guard Sector Miami port directory on Homeport"
+    "status": "None set",
+    "checked_utc": "2026-12-22T23:36:00Z",
+    "source": "Coast Guard Sector Miami Command Center, by phone"
   },
   "alerts": [
     { "event": "Small Craft Advisory", "effective_local": "Dec 22, 7:00 PM ET", "expires_local": "Dec 23, 1:00 PM ET" }
